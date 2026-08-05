@@ -95,6 +95,17 @@ const DELIVERABLES = [
   },
 ]
 
+const DB_SUPPORT = [
+  { name: 'PostgreSQL', status: 'supported' },
+  { name: 'MongoDB', status: 'supported' },
+  { name: 'MySQL', status: 'coming' },
+  { name: 'Redis', status: 'coming' },
+  { name: 'SQLite', status: 'coming' },
+  { name: 'Microsoft SQL Server', status: 'coming' },
+  { name: 'Oracle', status: 'coming' },
+  { name: 'Cassandra', status: 'coming' },
+]
+
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
   show: (i = 0) => ({
@@ -153,6 +164,7 @@ export default function App() {
             <a href="#product">Product</a>
             <a href="#features">Features</a>
             <a href="#unique">Uniqueness</a>
+            <a href="#databases">Databases</a>
             <a href="#enterprise">Enterprise</a>
             <a href="#opensource">Open Source</a>
           </nav>
@@ -335,6 +347,36 @@ export default function App() {
                 <span className="chip">MIT-friendly stack</span>
               </div>
             </motion.aside>
+          </div>
+        </section>
+
+        <section className="section" id="databases">
+          <div className="wrap">
+            <motion.div className="section-head" {...motionSafe} variants={fadeUp}>
+              <div className="eyebrow">Integrations</div>
+              <h2>Database support</h2>
+              <p>
+                Connect BatteryIQ to the datastore you already run. PostgreSQL and MongoDB
+                are ready today — more engines are on the way.
+              </p>
+            </motion.div>
+
+            <div className="db-grid">
+              {DB_SUPPORT.map((db, i) => (
+                <motion.div
+                  key={db.name}
+                  className={`db-item ${db.status === 'supported' ? 'db-item--live' : 'db-item--soon'}`}
+                  {...motionSafe}
+                  custom={i}
+                  variants={fadeUp}
+                >
+                  <span className="db-name">{db.name}</span>
+                  <span className={`db-status ${db.status === 'supported' ? 'db-status--live' : ''}`}>
+                    {db.status === 'supported' ? 'Supported' : 'Coming soon'}
+                  </span>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </section>
 

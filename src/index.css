@@ -703,6 +703,67 @@ p {
   background: rgba(6, 20, 15, 0.4);
 }
 
+/* ——— Database support ——— */
+.db-grid {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 700px) {
+  .db-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.db-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 0.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 700px) {
+  .db-item:nth-child(odd) {
+    padding-right: 1.5rem;
+    border-right: 1px solid var(--line);
+  }
+
+  .db-item:nth-child(even) {
+    padding-left: 1.5rem;
+  }
+}
+
+.db-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+}
+
+.db-item--soon .db-name {
+  color: var(--muted);
+}
+
+.db-status {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.db-status--live {
+  color: var(--lime);
+}
+
+.db-item--live:hover {
+  background: linear-gradient(90deg, rgba(163, 230, 53, 0.05), transparent 70%);
+}
+
 /* ——— Enterprise ——— */
 .enterprise {
   position: relative;
